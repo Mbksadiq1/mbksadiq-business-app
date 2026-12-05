@@ -1,0 +1,3 @@
+-- Applied to Supabase project posenhsluwkhjbwgcrcz on 2026-12-04.
+-- See PLATFORM_ACCESS_IMPLEMENTATION_HAUSA.md for Super Admin bootstrap instructions.
+-- The database migration was applied through Supabase MCP; this source copy is retained for project history.
