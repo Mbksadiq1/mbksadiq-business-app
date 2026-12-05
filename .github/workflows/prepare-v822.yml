@@ -1,0 +1,46 @@
+
+name: Prepare MBKSADIQ V8.22
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Extract V8.22
+        run: |
+          ZIP=$(find . -maxdepth 1 -name 'MBKSADIQ_V8_22_PLATFORM_ACCESS_APPROVAL*.zip' -type f | head -n 1)
+
+          if [ -z "$ZIP" ]; then
+            echo "V8.22 ZIP file not found"
+            exit 1
+          fi
+
+          mkdir -p /tmp/mbksadiq_extract
+          unzip -o "$ZIP" -d /tmp/mbksadiq_extract
+
+          INDEX=$(find /tmp/mbksadiq_extract -name index.html -type f | head -n 1)
+
+          if [ -z "$INDEX" ]; then
+            echo "index.html not found inside ZIP"
+            exit 1
+          fi
+
+          APP_DIR=$(dirname "$INDEX")
+          cp -a "$APP_DIR"/. .
+
+      - name: Save prepared V8.22
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Prepare MBKSADIQ V8.22" || echo "No changes to commit"
+          git push
